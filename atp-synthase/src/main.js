@@ -3,6 +3,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import structure from './data/5ara.json';
 
+// Building the scene below blocks for a few seconds. Let the browser paint the loading
+// overlay from index.html first: rAF runs just before a paint, the timeout just after it.
+await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
+
 // Units: 1 scene unit ≈ 1 nm. Matrix is above the membrane (y > 0), intermembrane space below.
 // Angles around the vertical axis use the direction (cos a, 0, -sin a), which matches
 // how Object3D.rotation.y turns things, so a point at angle a on the rotor sits at a + rotor angle.
@@ -695,6 +699,7 @@ renderer.setAnimationLoop(() => {
   labelRenderer.render(scene, camera);
   drawStats();
   drawPerf(performance.now());
+  document.getElementById('loading')?.remove();
 });
 
 window.addEventListener('resize', () => {

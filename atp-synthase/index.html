@@ -28,9 +28,26 @@
     #stats { right: 12px; top: 12px; min-width: 220px; white-space: pre; font: 12px/1.5 ui-monospace, monospace; }
     #perf { left: 12px; top: 12px; white-space: pre; font: 11px/1.4 ui-monospace, monospace; color: #8fa3c4;
       padding: 4px 8px; }
+    #loading { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; background: #0b1020; color: #b8c6dc; font-size: 14px; }
+    #loading .spinner { width: 36px; height: 36px; border: 3px solid #22304f; border-top-color: #c2408f;
+      border-radius: 50%; animation: spin 0.9s linear infinite; }
+    #loading.failed .spinner { display: none; }
+    #loading.failed { color: #ff8a8a; }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
+  <div id="loading"><div class="spinner"></div><div id="loadingText">Building ATP synthase from 4,638 amino acids…</div></div>
+  <script>
+    // Until main.js draws its first frame; on a load error, say so instead of spinning forever.
+    window.addEventListener('error', (e) => {
+      const box = document.getElementById('loading');
+      if (!box) return;
+      box.classList.add('failed');
+      document.getElementById('loadingText').textContent = `Could not start the demo: ${e.message || 'a file failed to load'}`;
+    }, true);
+  </script>
   <div id="perf" class="panel"></div>
   <div id="stats" class="panel"></div>
   <div id="controls" class="panel">
