@@ -1,5 +1,7 @@
 # Life3D
 
+Live demo: https://drorm.github.io/life3d/
+
 An interactive 3D browser demo, maybe later a game, for understanding biological processes across levels of organisation: zoom from organelles down to molecular machines and molecules, change conditions, and see cause and effect.
 
 | Path | What it holds |
