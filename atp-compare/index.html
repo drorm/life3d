@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATP synthase comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE work: a side-by-side review for one person deciding what to fix
+   IDEA a journal figure plate: lettered panels A–E, each with a legend and credit line
+   PICTURE the plate itself: real structure, Goodsell's illustration and our render at matching orientation
+   COLOUR fixed dark "viewing room" ground so the black, white and navy images all sit well; warm amber accent for our panel
+   TYPE Source Serif 4 for titles and panel letters, Source Sans 3 for text
+   LAYOUT laptop: real vs ours large side by side, then three context panels in a row, then the findings table; phone: one column */
+:root{color-scheme:dark;--bg:#15171c;--panel:#1e2128;--ink:#eceae4;--soft:#a9adb6;--rule:#343843;--ours:#f0a830;--real:#7fc4b8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font:700 clamp(30px,4.2vw,46px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:24ch}
+h2{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.lede{color:var(--soft);max-width:70ch;margin:0}
+.plate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.frame{position:relative;display:flex;align-items:center;justify-content:center;background:#000;height:clamp(320px,52vw,620px)}
+.row3 .frame{height:clamp(200px,24vw,300px)}
+.frame.white{background:#fff}
+.frame.navy{background:#0b1020}
+.frame img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.flip{transform:rotate(180deg)}
+.letter{position:absolute;top:10px;left:12px;font:700 22px/1 "Source Serif 4",Georgia,serif;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:4px}
+.white .letter{color:#111;background:rgba(255,255,255,.8)}
+.tag{position:absolute;top:12px;right:12px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;color:#111}
+.tag.real{background:var(--real)}
+.tag.ours{background:var(--ours)}
+figcaption{padding:12px 14px 14px}
+figcaption b{display:block;font-size:17px;margin-bottom:2px}
+figcaption p{margin:0 0 6px;color:var(--soft);font-size:15px}
+.credit{font-size:13px;color:var(--soft)}
+.credit a{color:var(--ink)}
+.views{display:flex;gap:8px;margin:0 0 6px;flex-wrap:wrap}
+.views button{font:600 14px "Source Sans 3",sans-serif;min-height:36px;padding:0 12px;border-radius:5px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--ours);color:#111;border-color:var(--ours)}
+.views button:focus-visible{outline:2px solid var(--ours);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+.verdict{white-space:nowrap;font-weight:600}
+.v-ok{color:var(--real)}
+.v-fix{color:var(--ours)}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.note p{margin:0 0 12px;max-width:62ch}
+@media(max-width:860px){.row3{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plate{grid-template-columns:minmax(0,1fr)}.frame{height:min(110vw,520px)}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;display:block;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Built from the real atom positions, ours now has the true proportions</h1>
+  <p class="lede">The real cow enzyme (A) and David Goodsell's illustration of the yeast one (C, D) beside our render (B), which now uses the same cow structure as A. Every protein image is a model built from measured atom positions; only the electron micrograph (E) is a photograph, and at that scale single enzymes are too small to see.</p>
+
+  <div class="plate">
+    <figure>
+      <div class="frame white">
+        <img class="flip" src="real5ara.png" alt="Ribbon model of bovine mitochondrial ATP synthase from cryo-EM, F1 head on top after rotation">
+        <span class="letter">A</span><span class="tag real">Real structure</span>
+      </div>
+      <figcaption>
+        <b>Cow heart ATP synthase, cryo-EM (PDB 5ARA)</b>
+        <p>Ribbons trace each protein chain. Rotated 180° so the head (green and orange, α₃β₃) is on top like ours. Note the short central stalk with its big lumpy foot, the c-ring (gold) in the membrane, and the thin peripheral stalk (grey) arching over the head.</p>
+        <div class="credit">Zhou et al. 2015, eLife. Image: <a href="https://commons.wikimedia.org/wiki/File:Bos_taurus_mitochondrial_ATP_synthase_state_1a_5ARA.png">Wikimedia Commons</a>, CC0.</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="frame navy">
+        <img id="ours" src="ours-close.png" alt="Our Three.js render of ATP synthase in the membrane">
+        <span class="letter">B</span><span class="tag ours">Ours</span>
+      </div>
+      <figcaption>
+        <div class="views" role="group" aria-label="Our view">
+          <button type="button" id="v-close" aria-pressed="true">Close-up</button>
+          <button type="button" id="v-wide" aria-pressed="false">Whole scene</button>
+          <button type="button" id="v-old" aria-pressed="false">Earlier, invented shapes</button>
+        </div>
+        <b>Our render from PDB 5ARA (atp-synthase demo)</b>
+        <p>One sphere per amino acid at the real Cα positions (4,638 in all), with the lipid membrane cut away at the front. Blue c-ring, grey γδε stalk, green α and coloured β subunits (colour shows each site's state), tan stator. "Earlier" shows the first version's invented shapes.</p>
+        <div class="credit">Headless screenshot from the dev server, labels and panels hidden.</div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="row3">
+    <figure>
+      <div class="frame">
+        <img src="goodsell.jpg" alt="Goodsell space-filling illustration of ATP synthase in three rotary states">
+        <span class="letter">C</span><span class="tag real">From real data</span>
+      </div>
+      <figcaption>
+        <b>Goodsell: three rotary states</b>
+        <p>Space-filling atoms, the look we copied. The head is a single compact mass, wider than the ring and stalk combined.</p>
+        <div class="credit">David S. Goodsell and RCSB PDB, <a href="https://pdb101.rcsb.org/motm/72">Molecule of the Month 72</a>, CC BY 4.0.</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="frame white">
+        <img src="goodsell_dimer.jpg" alt="Goodsell illustration of a bent ATP synthase dimer sitting in a curved membrane">
+        <span class="letter">D</span><span class="tag real">From real data</span>
+      </div>
+      <figcaption>
+        <b>Goodsell: dimer bending the membrane</b>
+        <p>In mitochondria the enzymes pair up at an angle (yeast, PDB 6b8h), which bends the membrane into the sharp edges of the cristae.</p>
+        <div class="credit">David S. Goodsell and RCSB PDB, <a href="https://pdb101.rcsb.org/motm/72">Molecule of the Month 72</a>, CC BY 4.0.</div>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="frame">
+        <img src="tem.jpg" alt="Transmission electron micrograph of two mitochondria in mammalian lung tissue showing cristae">
+        <span class="letter">E</span><span class="tag real">Photograph</span>
+      </div>
+      <figcaption>
+        <b>Two mitochondria, electron micrograph</b>
+        <p>The real view one level up: the folded inner membrane (cristae). The enzymes line the fold edges but are too small to resolve here, and there is no colour.</p>
+        <div class="credit">Louisa Howard, Dartmouth EM facility. <a href="https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg">Wikimedia Commons</a>, public domain.</div>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <h2>What still differs</h2>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Part</th><th>Real (A, C)</th><th>Ours now (B)</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>F₁ head</td><td>One compact mass about 13 nm across, α and β wedges packed tightly</td><td>Same chains, same positions; was six separate eggs about 9 nm across</td><td class="verdict v-ok">Fixed</td></tr>
+        <tr><td>Central stalk</td><td>Short, with a large globular foot (γ, δ, ε) on the ring</td><td>Same; was long and thin</td><td class="verdict v-ok">Fixed</td></tr>
+        <tr><td>c-ring</td><td>Barrel of 8 helical hairpins</td><td>Same</td><td class="verdict v-ok">Matches</td></tr>
+        <tr><td>Peripheral stalk</td><td>Thin helices (b, d, F6) arching to the OSCP cap on top</td><td>Same; was thick and beaded</td><td class="verdict v-ok">Fixed</td></tr>
+        <tr><td>Membrane subunits</td><td>Subunit a plus small subunits e, f, g, A6L and 8</td><td>Subunit a only; the others are not in 5ARA</td><td class="verdict v-fix">Smaller than life</td></tr>
+        <tr><td>β motion</td><td>Each β's lower half hinges open and shut as γ turns (states 1–3: 5ARA, 5ARH, 5FIK)</td><td>Each β blends between its real poses from those three structures; the path between them is a straight blend</td><td class="verdict v-ok">Real poses</td></tr>
+        <tr><td>Surface</td><td>Every atom, so a fine, granular surface (C)</td><td>One sphere per amino acid: coarser, but cheap enough for laptops without a dedicated GPU</td><td class="verdict v-ok">Acceptable</td></tr>
+        <tr><td>Membrane</td><td>In mitochondria the enzymes sit in pairs that bend the membrane (D)</td><td>One enzyme in a flat bilayer</td><td class="verdict v-ok">Fine for this level</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band note">
+  <div>
+    <h2>There is no true colour at this scale</h2>
+    <p>The enzyme is about 25 nm tall, far smaller than the wavelength of visible light, so it has no colour. Every colour in A to D is a convention for telling chains apart, and the only photograph (E) is greyscale. Picking our own palette is as legitimate as Goodsell's.</p>
+  </div>
+  <div>
+    <h2>What was done, and what is left</h2>
+    <p>The invented shapes were replaced with the real Cα positions from PDB 5ARA, one sphere per amino acid. That fixed the head, stalk, foot and peripheral stalk at once, for 222k triangles and 14 draw calls. Since then the β subunits hinge between their real poses in the three rotary-state structures (5ARA, 5ARH, 5FIK). Left: the missing small membrane subunits, from a more complete structure.</p>
+  </div>
+</section>
+
+<script>
+{
+  const img = document.getElementById('ours');
+  const views = { 'v-close': 'ours-close.png', 'v-wide': 'ours-wide.png', 'v-old': 'ours-procedural.png' };
+  for (const id of Object.keys(views)) {
+    document.getElementById(id).addEventListener('click', () => {
+      img.src = views[id];
+      for (const other of Object.keys(views)) document.getElementById(other).setAttribute('aria-pressed', String(other === id));
+    });
+  }
+}
+</script>
+</body>
+</html>

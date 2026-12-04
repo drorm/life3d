@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello 3D</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1020; }
+    canvas { display: block; }
+    #hud {
+      position: fixed; top: 8px; left: 8px; padding: 6px 10px;
+      font: 12px/1.4 ui-monospace, monospace; color: #cfe3ff;
+      background: rgba(0, 0, 0, 0.45); border-radius: 6px; pointer-events: none;
+      white-space: pre;
+    }
+    #title {
+      position: fixed; bottom: 16px; width: 100%; text-align: center;
+      font: 600 20px system-ui, sans-serif; color: #fff; opacity: 0.85; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud"></div>
+  <div id="title">Hello, world — drag to orbit</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

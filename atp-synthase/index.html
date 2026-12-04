@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATP synthase</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #e6ecf5;
+      font: 13px/1.45 system-ui, sans-serif; }
+    canvas { display: block; }
+    .labels { position: fixed; inset: 0; pointer-events: none; }
+    .label { font: 600 12px system-ui, sans-serif; color: #fff; padding: 2px 6px; border-radius: 4px;
+      background: rgba(10, 16, 32, 0.6); white-space: nowrap; }
+    .label.region { font-weight: 400; font-style: italic; color: #b8c6dc; background: none; font-size: 14px; }
+    .hide-labels .label { display: none; }
+    .panel { position: fixed; background: rgba(8, 12, 26, 0.78); border-radius: 8px; padding: 10px 14px; }
+    #controls { left: 12px; bottom: 12px; width: 300px; }
+    #controls h1 { font-size: 15px; margin: 0 0 6px; }
+    #controls p { margin: 6px 0; color: #b8c6dc; font-size: 12px; }
+    #controls label { display: block; margin-top: 8px; }
+    #controls input[type=range] { width: 100%; }
+    #controls button { margin-top: 8px; margin-right: 6px; background: #22304f; color: #e6ecf5;
+      border: 1px solid #3a4c74; border-radius: 5px; padding: 4px 10px; cursor: pointer; }
+    .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px;
+      vertical-align: -1px; }
+    .legend span:first-child { margin-left: 0; }
+    #stats { right: 12px; top: 12px; min-width: 220px; white-space: pre; font: 12px/1.5 ui-monospace, monospace; }
+    #perf { left: 12px; top: 12px; white-space: pre; font: 11px/1.4 ui-monospace, monospace; color: #8fa3c4;
+      padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div id="perf" class="panel"></div>
+  <div id="stats" class="panel"></div>
+  <div id="controls" class="panel">
+    <h1>ATP synthase: the cell's rotary motor</h1>
+    <p>Protons (red) flow from the crowded intermembrane space, through the membrane, into the matrix.
+      Each one turns the rotor a step. The stalk turns inside the F₁ head, and every third of a turn
+      squeezes ADP + phosphate into ATP.</p>
+    <label>Proton gradient: <b id="gradVal"></b>
+      <input id="grad" type="range" min="0" max="100" value="70" />
+    </label>
+    <div class="legend">β sites:
+      <span style="background:#c8d3df"></span>open
+      <span style="background:#b49ae8"></span>loose (ADP+P)
+      <span style="background:#c2408f"></span>tight (ATP)
+    </div>
+    <button id="pause">Pause</button><button id="labels">Hide labels</button>
+    <p>A pump chain (not shown) keeps the gradient at the slider's level. Shown about 100× slower than life.</p>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
