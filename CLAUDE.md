@@ -4,7 +4,6 @@ An interactive 3D browser demo, maybe later a game, for understanding biological
 
 ## Layout
 
-- `hello3d/`: minimal Three.js + Vite setup; its README explains the headless WebGL fix.
 - `llm-3d-worlds-summary.md`: research on how agent-built 3D worlds are made.
 - `bio-prior-art.md`, `METHODOLOGY.md`: prior art and the method.
 - `atp-synthase/`: the current demo (level: machine in the membrane).

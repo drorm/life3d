@@ -9,4 +9,4 @@ An interactive 3D browser demo, maybe later a game, for understanding biological
 | `atp-synthase/` | Level 1: ATP synthase in the inner mitochondrial membrane, from real PDB atom positions |
 | `atp-compare/` | Comparison page: our render beside real images |
 
-Groundwork: `hello3d/` (Three.js + Vite setup, headless WebGL fix) and `llm-3d-worlds-summary.md` (how agent-built 3D worlds are made).
+Background: `llm-3d-worlds-summary.md` (how agent-built 3D worlds are made).

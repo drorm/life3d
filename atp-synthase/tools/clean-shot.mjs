@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core';
 
 const [out, px, py, pz, ty, w = '900', h = '1100', url = 'http://127.0.0.1:5173/', waitMs = '15000'] = process.argv.slice(2);
-// Headless WebGL on this GPU-less container: see ../hello3d/README.md.
+// Headless WebGL on this GPU-less container: see ../README.md, "Why it needs special handling".
 const env = { ...process.env };
 delete env.DISPLAY;
 delete env.WAYLAND_DISPLAY;

@@ -5,7 +5,7 @@ Proof of concept, single level: ATP synthase in the inner mitochondrial membrane
 ```sh
 pnpm install
 pnpm dev                                             # 127.0.0.1:5173, view through the ssh tunnel
-pnpm shot out.png [url] [waitMs]                     # headless screenshot (see ../hello3d/README.md)
+pnpm shot out.png [url] [waitMs]                     # headless screenshot (see below)
 pnpm shot:clean out.png camX camY camZ targetY [w h] # 3D view only, for comparisons
 pnpm check [seconds]                                 # run the simulation headless, print counters and errors
 pnpm extract                                         # rebuild src/data/5ara.json from data/5ara.cif, 5arh.cif, 5fik.cif
@@ -39,3 +39,38 @@ For the hinge, the extractor superposes 5ARH and 5FIK onto 5ARA on the crown (re
 ## Budget
 
 About 14 draw calls and 240k triangles. Each protein part is one merged mesh, and triangles buried inside neighbouring spheres are dropped (about half). Lipids, protons, nucleotides and phosphates are instanced; lipid jiggle runs in the vertex shader. Each β mesh has three morph targets (one per pose), blended on the GPU; a moving β only drops triangles buried in its own chain in all three poses, so no holes open as it hinges.
+
+## Viewing and screenshots
+
+The dev server listens on 127.0.0.1 only. To view it from a laptop, tunnel the port over SSH and open http://localhost:5173/; live reload works through the tunnel:
+
+```sh
+ssh -L 5173:localhost:5173 <server>
+```
+
+`tools/*.mjs` launch the system Chrome with Playwright, load the page, and exit non-zero if the page logged errors.
+
+### Why it needs special handling
+
+The server is an **Incus container**. It has no `/dev/dri` and no X server, but the shell has a stale `DISPLAY=:0`.
+
+- **Symptom:** every headless browser failed to create a WebGL context, so the page showed an empty canvas.
+  - Chrome logged `xcb_connect() failed` and `Exiting GPU process due to errors during initialization`, and the page logged `THREE.WebGLRenderer: Error creating WebGL context`.
+  - Playwright's Chromium headless shell failed the same way.
+  - Playwright's Firefox failed too, first with `AllowWebgl2:false`, then with `Exhausted GL driver options` even with `webgl.force-enabled`.
+- **Cause:** because `DISPLAY` is set, Chrome's GPU process (through its ANGLE layer) tries to reach an X server, which fails. The GPU process exits and WebGL becomes unavailable. `--ozone-platform=headless` alone did not fix it.
+- **Fix:** launch Chrome with `DISPLAY` and `WAYLAND_DISPLAY` removed from its environment, plus `--use-angle=swiftshader --enable-unsafe-swiftshader`. WebGL then runs on SwiftShader, a CPU implementation of Vulkan. The WebGL renderer string becomes `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)...))`.
+
+The same fix as a one-off CLI command:
+
+```sh
+env -u DISPLAY google-chrome --headless=new --no-sandbox --ozone-platform=headless \
+  --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --virtual-time-budget=8000 --window-size=1000,650 --screenshot=out.png http://127.0.0.1:5173/
+```
+
+### Reading server results
+
+- Server frame rates (about 12 fps on SwiftShader) say nothing about real performance.
+- Use counts that don't depend on hardware as the budget: draw calls and triangles from `renderer.info`.
+- Check feel and frame rate on the laptop.

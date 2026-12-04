@@ -62,7 +62,7 @@ Agents do use a library: Three.js handles rendering. What they skip is the engin
 
 - **claude.ai chat with artifacts:** instant live preview, no setup. Good for throwaway prototypes of a mechanic. Limited to a single page with no repo, tests or asset pipeline.
 - **Claude Code on the web:** runs unattended in a cloud sandbox and can be started from a phone. Supports parallel experiments, broad permissions without risk to your machine, and shareable transcripts. Needs GitHub. Its browser renders on the CPU (SwiftShader), so frame rates there are meaningless.
-- **Claude Code in the terminal (chosen):** local tools and keys, a Vite dev server with live reload viewed through an SSH tunnel, and builds shared as artifacts. On this GPU-less server, rendering is CPU-only too, so the laptop (integrated GPU) is the real performance check. That's also the target: the game should run without a dedicated GPU. Setup and the headless WebGL fix are in `hello3d/README.md`.
+- **Claude Code in the terminal (chosen):** local tools and keys, a Vite dev server with live reload viewed through an SSH tunnel, and builds shared as artifacts. On this GPU-less server, rendering is CPU-only too, so the laptop (integrated GPU) is the real performance check. That's also the target: the game should run without a dedicated GPU. Setup and the headless WebGL fix are in `atp-synthase/README.md`.
 
 ## Next: biology demo
 

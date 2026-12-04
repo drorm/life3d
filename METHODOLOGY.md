@@ -9,7 +9,6 @@ The aim is a demo, and maybe later a game, that helps people understand biologic
 | File | What it holds |
 |---|---|
 | `llm-3d-worlds-summary.md` | Research: how other agent-built 3D worlds are made, and why they skip game engines |
-| `hello3d/` | Minimal Three.js + Vite setup; README explains the headless WebGL fix |
 | `bio-prior-art.md` | Levels of biological organisation, choice of process, prior art and the gap |
 | `atp-synthase/` | The demo. README covers what it shows, its simplifications and its budget |
 | `atp-compare/` | The comparison page (real images beside our render), published as a claude.ai artifact |
@@ -22,8 +21,8 @@ The aim is a demo, and maybe later a game, that helps people understand biologic
 
 ## 2. Make the environment observable
 
-- **Hello world first** (`hello3d/`). The dev server runs on the server and is viewed on the laptop through `ssh -L 5173:localhost:5173`. The person confirmed it worked before anything else was built.
-- **Let the agent see its own output.** Headless Chrome failed to create WebGL in the Incus container because of a stale `DISPLAY`. With that unset and SwiftShader enabled, the agent can screenshot every change. The fix is in `hello3d/README.md`.
+- **Hello world first** (a minimal Three.js + Vite scene, since removed). The dev server runs on the server and is viewed on the laptop through `ssh -L 5173:localhost:5173`. The person confirmed it worked before anything else was built.
+- **Let the agent see its own output.** Headless Chrome failed to create WebGL in the Incus container because of a stale `DISPLAY`. With that unset and SwiftShader enabled, the agent can screenshot every change. The fix is in `atp-synthase/README.md`.
 - **Split the measurements.** The server measures what doesn't depend on hardware: draw calls, triangles, errors and simulation counters. The laptop measures frame rate and feel. Server fps means nothing.
 
 ## 3. Choose the subject deliberately
