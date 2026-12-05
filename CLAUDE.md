@@ -45,13 +45,13 @@ How work is done. The implement skill reads these.
   `/implement <issue>` runs unattended to a handoff; the user audits it. A
   new level or process is a parent issue whose sub-issues follow
   `METHODOLOGY.md`, Repeating this for the next level or process.
-- **Integration branch**: `dev`, checked out in no worktree. The user
-  works in `~/life3d` (branch `l3d1`) and `~/l3d2` (branch `l3d2`); an
-  agent on an issue works on a branch of its own in a worktree of its
-  own, made from dev (`git worktree add ../life3d-<name> -b <name> dev`).
-  Nobody works on `main` or `dev`. To land a branch on the local dev, from
-  its worktree: `git merge dev`, then `git push . HEAD:dev` (a
-  fast-forward). A push to `main` deploys the public site, so promoting
+- **Integration branch**: `dev`, checked out in `~/dev-l3d`, where the
+  dev server runs. The user works in `~/life3d` (branch `l3d1`) and
+  `~/l3d2` (branch `l3d2`); an agent on an issue works on a branch of its
+  own in a worktree of its own, made from dev (`git worktree add
+  ../life3d-<name> -b <name> dev`). Nobody commits on `main` or `dev`. To
+  land a branch: `git merge dev` in its worktree, then `git -C ~/dev-l3d
+  merge <branch>`. A push to `main` deploys the public site, so promoting
   dev to main (`git push origin dev:main`) and pushing are the user's; an
   agent never pushes.
 - **The check**: in `atp-synthase/` (`pnpm install` first in a new
